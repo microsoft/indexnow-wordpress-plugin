@@ -479,7 +479,7 @@ class BWT_IndexNow_Admin {
 	public function process_retry_queue() {
 		update_option( $this->prefix . self::RETRY_CRON_LAST_RUN_OPTION, time() );
 
-		if ( true === WP_DEBUG && true === WP_DEBUG_LOG ) {
+		if ( true === WP_DEBUG && true === WP_DEBUG_LOG && apply_filters( 'indexnow_log_retry_cron', true ) ) {
 			error_log( __METHOD__ . ' Retry cron triggered' );
 		}
 
@@ -496,7 +496,7 @@ class BWT_IndexNow_Admin {
 		$pending = BWT_IndexNow_Admin_Utils::get_pending_retries();
 
 		if ( empty( $pending ) ) {
-			if ( true === WP_DEBUG && true === WP_DEBUG_LOG ) {
+			if ( true === WP_DEBUG && true === WP_DEBUG_LOG && apply_filters( 'indexnow_log_retry_cron', true ) ) {
 				error_log( __METHOD__ . ' Retry cron found no due items' );
 			}
 			return;
